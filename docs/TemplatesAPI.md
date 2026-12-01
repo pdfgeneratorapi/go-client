@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**GetTemplateSchema**](TemplatesAPI.md#GetTemplateSchema) | **Get** /templates/schema | Get schema
 [**GetTemplates**](TemplatesAPI.md#GetTemplates) | **Get** /templates | Get templates
 [**ImportTemplate**](TemplatesAPI.md#ImportTemplate) | **Post** /templates/import | Import template
+[**MeasureText**](TemplatesAPI.md#MeasureText) | **Post** /templates/measure-text | Measure text
 [**OpenEditor**](TemplatesAPI.md#OpenEditor) | **Post** /templates/{templateId}/editor | Open editor
 [**UpdateTemplate**](TemplatesAPI.md#UpdateTemplate) | **Put** /templates/{templateId} | Update template
 [**ValidateTemplate**](TemplatesAPI.md#ValidateTemplate) | **Post** /templates/validate | Validate template
@@ -226,7 +227,7 @@ Name | Type | Description  | Notes
 
 ## GetTemplate
 
-> InlineObject18 GetTemplate(ctx, templateId).Execute()
+> InlineObject18 GetTemplate(ctx, templateId).Images(images).Execute()
 
 Get template
 
@@ -246,10 +247,11 @@ import (
 
 func main() {
 	templateId := int32(19375) // int32 | Template unique identifier
+	images := "images_example" // string | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole.  (optional) (default to "include")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.GetTemplate(context.Background(), templateId).Execute()
+	resp, r, err := apiClient.TemplatesAPI.GetTemplate(context.Background(), templateId).Images(images).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.GetTemplate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -275,6 +277,7 @@ Other parameters are passed through a pointer to a apiGetTemplateRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **images** | **string** | &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole.  | [default to &quot;include&quot;]
 
 ### Return type
 
@@ -556,6 +559,72 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**InlineObject18**](InlineObject18.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## MeasureText
+
+> MeasureText200Response MeasureText(ctx).MeasureTextRequest(measureTextRequest).Execute()
+
+Measure text
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pdfgeneratorapi/go-client/v8"
+)
+
+func main() {
+	measureTextRequest := *openapiclient.NewMeasureTextRequest([]openapiclient.MeasureTextRequestTextsInner{*openapiclient.NewMeasureTextRequestTextsInner("Thank you for your order", float32(5.6), int32(12))}) // MeasureTextRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TemplatesAPI.MeasureText(context.Background()).MeasureTextRequest(measureTextRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.MeasureText``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MeasureText`: MeasureText200Response
+	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.MeasureText`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMeasureTextRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **measureTextRequest** | [**MeasureTextRequest**](MeasureTextRequest.md) |  | 
+
+### Return type
+
+[**MeasureText200Response**](MeasureText200Response.md)
 
 ### Authorization
 

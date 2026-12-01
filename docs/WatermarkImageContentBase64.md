@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ContentBase64** | **string** | Base64 image string | 
+**ContentBase64** | **string** | A PNG, JPEG, WebP or AVIF image as a base64 string | 
 **Position** | Pointer to [**WatermarkPosition**](WatermarkPosition.md) |  | [optional] [default to WATERMARKPOSITION_CENTER]
 **Rotation** | Pointer to **int32** | Watermark rotation | [optional] [default to 0]
 **Scale** | Pointer to **float32** | Watermark image scale | [optional] [default to 1]

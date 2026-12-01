@@ -48,4 +48,16 @@ func Test_pdfgeneratorapi_TemplateLibraryAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TemplateLibraryAPIService GetTemplateLibraryItems", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TemplateLibraryAPI.GetTemplateLibraryItems(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 }

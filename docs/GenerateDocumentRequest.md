@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **EmptyLabels** | Pointer to **int32** | Number of label positions to leave empty at the start of the first sheet. Only applies to label templates. | [optional] [default to 0]
 **Attachments** | Pointer to [**[]AttachmentsParamInner**](AttachmentsParamInner.md) | Files embedded into the generated PDF as attachments. Only PDF and XML files are accepted. | [optional] 
 **Metadata** | Pointer to [**MetadataParam**](MetadataParam.md) |  | [optional] 
-**DisplayMode** | Pointer to [**DisplayModeParam**](DisplayModeParam.md) |  | [optional] 
+**DisplayMode** | Pointer to [**NullableDisplayModeParam**](DisplayModeParam.md) |  | [optional] 
 
 ## Methods
 
@@ -310,6 +310,16 @@ SetDisplayMode sets DisplayMode field to given value.
 
 HasDisplayMode returns a boolean if a field has been set.
 
+### SetDisplayModeNil
+
+`func (o *GenerateDocumentRequest) SetDisplayModeNil(b bool)`
+
+ SetDisplayModeNil sets the value for DisplayMode to be an explicit nil
+
+### UnsetDisplayMode
+`func (o *GenerateDocumentRequest) UnsetDisplayMode()`
+
+UnsetDisplayMode ensures that no value is present for DisplayMode, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ContentUrl** | **string** | URL to an image | 
+**ContentUrl** | **string** | URL to a PNG, JPEG, WebP or AVIF image | 
 **Position** | Pointer to [**WatermarkPosition**](WatermarkPosition.md) |  | [optional] [default to WATERMARKPOSITION_CENTER]
 **Rotation** | Pointer to **int32** | Watermark rotation | [optional] [default to 0]
 **Scale** | Pointer to **float32** | Watermark image scale | [optional] [default to 1]

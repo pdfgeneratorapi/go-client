@@ -125,6 +125,18 @@ func Test_pdfgeneratorapi_TemplatesAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TemplatesAPIService MeasureText", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TemplatesAPI.MeasureText(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TemplatesAPIService OpenEditor", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
