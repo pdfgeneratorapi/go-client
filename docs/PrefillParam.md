@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Email** | Pointer to **string** |  | [optional] 
 **SignatureId** | Pointer to **string** |  | [optional] 
 **Editable** | Pointer to **bool** |  | [optional] [default to true]
+**SignatureType** | Pointer to **NullableString** | How the document is signed: &#x60;draw&#x60;, the signer draws their signature; &#x60;simple-electronic-signature&#x60;, the signed document is sealed with a Simple Electronic Signature; &#x60;draw-simple-electronic-signature&#x60;, both. Null for the organization&#39;s signing settings. The two with a Simple Electronic Signature need it on the pricing plan; without it, the request is refused with a 422. | [optional] 
 
 ## Methods
 
@@ -180,6 +181,41 @@ SetEditable sets Editable field to given value.
 
 HasEditable returns a boolean if a field has been set.
 
+### GetSignatureType
+
+`func (o *PrefillParam) GetSignatureType() string`
+
+GetSignatureType returns the SignatureType field if non-nil, zero value otherwise.
+
+### GetSignatureTypeOk
+
+`func (o *PrefillParam) GetSignatureTypeOk() (*string, bool)`
+
+GetSignatureTypeOk returns a tuple with the SignatureType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSignatureType
+
+`func (o *PrefillParam) SetSignatureType(v string)`
+
+SetSignatureType sets SignatureType field to given value.
+
+### HasSignatureType
+
+`func (o *PrefillParam) HasSignatureType() bool`
+
+HasSignatureType returns a boolean if a field has been set.
+
+### SetSignatureTypeNil
+
+`func (o *PrefillParam) SetSignatureTypeNil(b bool)`
+
+ SetSignatureTypeNil sets the value for SignatureType to be an explicit nil
+
+### UnsetSignatureType
+`func (o *PrefillParam) UnsetSignatureType()`
+
+UnsetSignatureType ensures that no value is present for SignatureType, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
