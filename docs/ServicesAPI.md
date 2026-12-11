@@ -11,6 +11,8 @@ Method | HTTP request | Description
 [**FillFormFields**](ServicesAPI.md#FillFormFields) | **Post** /pdfservices/form/fill | Fill form fields
 [**MakeAccessible**](ServicesAPI.md#MakeAccessible) | **Post** /pdfservices/make-accessible | Make accessible
 [**OptimizeDocument**](ServicesAPI.md#OptimizeDocument) | **Post** /pdfservices/optimize | Optimize document
+[**SignDocument**](ServicesAPI.md#SignDocument) | **Post** /pdfservices/sign | Sign document
+[**ValidatePdfSignatures**](ServicesAPI.md#ValidatePdfSignatures) | **Post** /pdfservices/signatures | Validate PDF signatures
 
 
 
@@ -461,6 +463,138 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**InlineObject11**](InlineObject11.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SignDocument
+
+> InlineObject8 SignDocument(ctx).SignDocumentRequest(signDocumentRequest).Execute()
+
+Sign document
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pdfgeneratorapi/go-client/v8"
+)
+
+func main() {
+	signDocumentRequest := openapiclient.signDocument_request{SignBase64: openapiclient.NewSignBase64("FileBase64_example")} // SignDocumentRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServicesAPI.SignDocument(context.Background()).SignDocumentRequest(signDocumentRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServicesAPI.SignDocument``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SignDocument`: InlineObject8
+	fmt.Fprintf(os.Stdout, "Response from `ServicesAPI.SignDocument`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSignDocumentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **signDocumentRequest** | [**SignDocumentRequest**](SignDocumentRequest.md) |  | 
+
+### Return type
+
+[**InlineObject8**](InlineObject8.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ValidatePdfSignatures
+
+> InlineObject16 ValidatePdfSignatures(ctx).ValidatePdfSignaturesRequest(validatePdfSignaturesRequest).Execute()
+
+Validate PDF signatures
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pdfgeneratorapi/go-client/v8"
+)
+
+func main() {
+	validatePdfSignaturesRequest := openapiclient.validatePdfSignatures_request{SignatureValidationBase64: openapiclient.NewSignatureValidationBase64("FileBase64_example")} // ValidatePdfSignaturesRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServicesAPI.ValidatePdfSignatures(context.Background()).ValidatePdfSignaturesRequest(validatePdfSignaturesRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServicesAPI.ValidatePdfSignatures``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ValidatePdfSignatures`: InlineObject16
+	fmt.Fprintf(os.Stdout, "Response from `ServicesAPI.ValidatePdfSignatures`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiValidatePdfSignaturesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **validatePdfSignaturesRequest** | [**ValidatePdfSignaturesRequest**](ValidatePdfSignaturesRequest.md) |  | 
+
+### Return type
+
+[**InlineObject16**](InlineObject16.md)
 
 ### Authorization
 

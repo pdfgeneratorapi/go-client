@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FileUrl** | **string** | Public URL to a PDF document | 
-**Options** | Pointer to [**[]AccessibilityOption**](AccessibilityOption.md) | Accessibility processing options | [optional] 
+**Options** | Pointer to [**[]AccessibilityOption**](AccessibilityOption.md) | The steps to run. Only the listed steps run; an empty list runs the defaults. | [optional] [default to ["clear_structure","embed_font","add_tags","set_language","set_title","set_display_doc_title","set_pdf_ua_standard"]]
 **Name** | Pointer to **string** | Name for the PDF file | [optional] 
 **Output** | Pointer to **string** | Returned document output format | [optional] [default to "base64"]
 **Metadata** | Pointer to [**MetadataParam**](MetadataParam.md) |  | [optional] 
