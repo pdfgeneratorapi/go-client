@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Generated document name (optional) | [optional] [default to ""]
 **Testing** | Pointer to **bool** | When set to true the generation is not counted as merge (monthly usage), but a large PREVIEW stamp is added. | [optional] [default to false]
 **MakeAccessible** | Pointer to **bool** | Enables semantic document tagging. When enabled, a separate Make Accessible action is executed, which consumes additional credits. PDF output only; not applied when &#x60;testing&#x60; is true. | [optional] [default to false]
+**Eseal** | Pointer to **NullableBool** | Seals the generated PDF with a digital signature (PAdES B-T) that carries a trusted RFC 3161 timestamp and your organization&#39;s name, so anyone can verify that the document has not changed since it was generated. The seal is applied last, after Make Accessible. Available for PDF documents only, and skipped in preview mode (&#x60;testing&#x60;). When enabled, a separate Sign document action is executed, which consumes additional credits. Requires the Simple Electronic Signature feature in your pricing plan, turned on in Document settings. | [optional] [default to false]
 **Print** | Pointer to **bool** | When set to true, the PDF opens the print dialog when it is opened in a viewer. | [optional] [default to false]
 **EmptyLabels** | Pointer to **int32** | Number of label positions to leave empty at the start of the first sheet. Only applies to label templates. | [optional] [default to 0]
 **Attachments** | Pointer to [**[]AttachmentsParamInner**](AttachmentsParamInner.md) | Files embedded into the generated PDF as attachments. Only PDF and XML files are accepted. | [optional] 
@@ -206,6 +207,41 @@ SetMakeAccessible sets MakeAccessible field to given value.
 
 HasMakeAccessible returns a boolean if a field has been set.
 
+### GetEseal
+
+`func (o *GenerateDocumentAsynchronousRequest) GetEseal() bool`
+
+GetEseal returns the Eseal field if non-nil, zero value otherwise.
+
+### GetEsealOk
+
+`func (o *GenerateDocumentAsynchronousRequest) GetEsealOk() (*bool, bool)`
+
+GetEsealOk returns a tuple with the Eseal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEseal
+
+`func (o *GenerateDocumentAsynchronousRequest) SetEseal(v bool)`
+
+SetEseal sets Eseal field to given value.
+
+### HasEseal
+
+`func (o *GenerateDocumentAsynchronousRequest) HasEseal() bool`
+
+HasEseal returns a boolean if a field has been set.
+
+### SetEsealNil
+
+`func (o *GenerateDocumentAsynchronousRequest) SetEsealNil(b bool)`
+
+ SetEsealNil sets the value for Eseal to be an explicit nil
+
+### UnsetEseal
+`func (o *GenerateDocumentAsynchronousRequest) UnsetEseal()`
+
+UnsetEseal ensures that no value is present for Eseal, not even an explicit nil
 ### GetPrint
 
 `func (o *GenerateDocumentAsynchronousRequest) GetPrint() bool`
