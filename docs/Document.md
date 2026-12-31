@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **PublicUrl** | Pointer to **string** | Public URL of the document | [optional] 
 **TemplateId** | Pointer to **int32** | Template used to generate the document | [optional] 
 **CreatedAt** | Pointer to **string** | Date time when the document was generated | [optional] 
-**ExpiresAt** | Pointer to **string** | Date time when the document url will expire. Document is stored for 30 days. | [optional] 
+**ExpiresAt** | Pointer to **string** | Date time when the document url will expire. The document is stored for the organization&#39;s document retention period (30 days by default). | [optional] 
 
 ## Methods
 

@@ -236,6 +236,7 @@ Every error response is a JSON object with a `message` string. Request validatio
 | Unable to parse JSON, please check formatting.                                    |
 | Template id should be a numeric value.                                            |
 | The per page must be at least 1. (with `errors.per_page`)                         |
+| The data URL could not be loaded. (with the field in `errors`, for example `errors.data`, `errors.template.data` or `errors.template.1.data`) |
 
 ## 429 Too Many Requests
 | Description                                                                       |

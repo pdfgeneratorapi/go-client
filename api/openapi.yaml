@@ -241,6 +241,7 @@ info:
     | Unable to parse JSON, please check formatting.                                    |
     | Template id should be a numeric value.                                            |
     | The per page must be at least 1. (with `errors.per_page`)                         |
+    | The data URL could not be loaded. (with the field in `errors`, for example `errors.data`, `errors.template.data` or `errors.template.1.data`) |
 
     ## 429 Too Many Requests
     | Description                                                                       |
@@ -7447,7 +7448,8 @@ paths:
     post:
       description: "Merges template with data and returns base64 encoded document\
         \ or a public URL to a document. NB! When the public URL option is used, the\
-        \ document is stored for 30 days and automatically deleted."
+        \ document is stored for the organization's document retention period (30\
+        \ days by default) and automatically deleted."
       operationId: generateDocument
       requestBody:
         content:
@@ -7900,7 +7902,8 @@ paths:
     post:
       description: "Allows to merge multiple templates with data and returns base64\
         \ encoded document or public URL to a document. NB! When the public URL option\
-        \ is used, the document is stored for 30 days and automatically deleted."
+        \ is used, the document is stored for the organization's document retention\
+        \ period (30 days by default) and automatically deleted."
       operationId: generateDocumentBatch
       requestBody:
         content:
@@ -12952,7 +12955,7 @@ components:
             message: The document has expired and is no longer available.
           schema:
             $ref: "#/components/schemas/Error"
-      description: Gone. The document has expired and its file was removed.
+      description: Gone. The document has expired.
     error422:
       content:
         application/json:
@@ -12961,6 +12964,7 @@ components:
       description: |
         Unprocessable Entity. Request validation failures, including an invalid `page` or `per_page`, return an `errors` object keyed by field.
         Other 422 errors, such as a malformed JSON body or a failed conversion, return only `message`.
+        When data is given as a URL and it cannot be loaded, the error is the same for every cause and the request creates nothing.
     error429:
       content:
         application/json:
@@ -14174,9 +14178,9 @@ components:
         role: Developer
       type: object
     DataString:
-      description: "Public URL that returns the JSON data, or the JSON data encoded\
-        \ as a string (URL-encoding is also accepted)."
-      example: https://example.com/invoice-data.json
+      description: JSON data encoded as a string (URL-encoding is also accepted).
+      example: "{\"id\": 123, \"name\": \"John Smith\", \"birthdate\": \"2000-01-01\"\
+        , \"role\": \"Developer\"}"
       type: string
     DataArray:
       description: JSON data used to replace data fields in the template
@@ -14465,7 +14469,7 @@ components:
     Document:
       example:
         public_url: https://us1.pdfgeneratorapi.com/api/v4/documents/66/6475768884cecfcd3ed4e6028be8a580/share
-        expires_at: 2022-08-02 13:04:21
+        expires_at: 2022-08-01 13:04:21
         created_at: 2022-07-02 13:04:21
         template_id: 18905762
         public_id: a2bd25b8921f3dc7a440fd7f427f90a4
@@ -14487,9 +14491,9 @@ components:
           example: 2022-07-02 13:04:21
           type: string
         expires_at:
-          description: Date time when the document url will expire. Document is stored
-            for 30 days.
-          example: 2022-08-02 13:04:21
+          description: Date time when the document url will expire. The document is
+            stored for the organization's document retention period (30 days by default).
+          example: 2022-08-01 13:04:21
           type: string
       type: object
     FormConfigurationNew:
@@ -14881,7 +14885,8 @@ components:
       default: base64
       description: "Response format. When the \"file\" option is used the API returns\
         \ the file inline. With the \"url\" and \"viewer\" option, the document is\
-        \ stored for 30 days and automatically deleted."
+        \ stored for the organization's document retention period (30 days by default)\
+        \ and automatically deleted."
       enum:
       - base64
       - url
@@ -14892,7 +14897,8 @@ components:
     asyncOutputParam:
       default: base64
       description: The generated document is returned as base64 string or URL which
-        is stored for 30 days and automatically deleted.
+        is stored for the organization's document retention period (30 days by default)
+        and automatically deleted.
       enum:
       - base64
       - url
@@ -15504,8 +15510,7 @@ components:
       type: object
     openEditor_request_data:
       description: "Data used to preview the template in the editor. This can be an\
-        \ object, an array of objects, a public URL returning JSON, or a JSON-encoded\
-        \ string."
+        \ object, an array of objects, or a JSON-encoded string."
       oneOf:
       - $ref: "#/components/schemas/Data"
       - $ref: "#/components/schemas/DataArray"
@@ -16776,7 +16781,7 @@ components:
       type: object
     templateParam_data:
       description: "Data used to generate the document. This can be an object, an\
-        \ array of objects, a public URL returning JSON, or a JSON-encoded string."
+        \ array of objects, or a JSON-encoded string."
       oneOf:
       - $ref: "#/components/schemas/Data"
       - $ref: "#/components/schemas/DataArray"
@@ -17395,12 +17400,12 @@ components:
       example:
         response:
         - public_url: https://us1.pdfgeneratorapi.com/api/v4/documents/66/6475768884cecfcd3ed4e6028be8a580/share
-          expires_at: 2022-08-02 13:04:21
+          expires_at: 2022-08-01 13:04:21
           created_at: 2022-07-02 13:04:21
           template_id: 18905762
           public_id: a2bd25b8921f3dc7a440fd7f427f90a4
         - public_url: https://us1.pdfgeneratorapi.com/api/v4/documents/66/6475768884cecfcd3ed4e6028be8a580/share
-          expires_at: 2022-08-02 13:04:21
+          expires_at: 2022-08-01 13:04:21
           created_at: 2022-07-02 13:04:21
           template_id: 18905762
           public_id: a2bd25b8921f3dc7a440fd7f427f90a4
